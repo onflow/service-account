@@ -27,7 +27,7 @@ Fetch the current finalized height and write `current + 2000` into `arguments.js
 current=$(curl -s https://rest-mainnet.onflow.org/v1/blocks?height=final | jq -r '.[0].header.height')
 stop=$((current + 2000))
 echo "current=$current stop=$stop"
-sed -i '' "s/STOP_HEIGHT_PLACEHOLDER/$stop/" ./transactions/set-version-boundary/2026/dec-10/arguments.json
+sed -i '' "s/999999999/$stop/" ./transactions/set-version-boundary/2026/dec-10/arguments.json
 git add ./transactions/set-version-boundary/2026/dec-10/arguments.json
 git commit -m "svb dec-10: set stop height $stop"
 git push
@@ -54,10 +54,11 @@ git push
 
 ## Vishal Signs
 
+> AWS KMS signer — follow the "Day-of signing block" in the AWS KMS readiness guide (`signer_aws_kms_readiness.md`, shared out-of-band) to set up temp credentials, then run:
+
 ```sh
 # Signer 1 — vishal (AWS KMS, service idx 20)
 git pull
-export AWS_PROFILE=signer-1
 flow transactions sign ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-unsigned.rlp \
   --signer vishal \
   --filter payload \
@@ -97,10 +98,11 @@ git push
 
 ## Kan Signs
 
+> AWS KMS signer — follow the "Day-of signing block" in the AWS KMS readiness guide (`signer_aws_kms_readiness.md`, shared out-of-band) to set up temp credentials, then run:
+
 ```sh
 # Signer 4 — kan (AWS KMS, service idx 22; closes the envelope)
 git pull
-export AWS_PROFILE=signer-3
 flow transactions sign ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-3.rlp \
   --signer kan \
   --filter payload \

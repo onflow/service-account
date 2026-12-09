@@ -17,6 +17,6 @@
   },
   {
     "type": "UInt64",
-    "value": "STOP_HEIGHT_PLACEHOLDER"
+    "value": "999999999"
   }
 ]
