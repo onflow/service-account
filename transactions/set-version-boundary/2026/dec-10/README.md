@@ -15,9 +15,10 @@ The stop height is `current finalized height + 2000` and must be filled into [`a
 
 > **Signer workflow note**: every code block below is a complete copy-paste for one signer. The `git pull` at the top syncs the previous signer's RLP into your clone; the `git add` / `git commit` / `git push` at the bottom publishes your signed RLP for the next signer.
 
-## Vishal Builds
+## Vishal Builds and Signs
 
 ```sh
+# Signer 1 — vishal (AWS KMS, service idx 20) — builds + signs in one shot
 git pull
 flow transactions build ./templates/set_version_boundary.cdc \
   --network mainnet \
@@ -29,24 +30,13 @@ flow transactions build ./templates/set_version_boundary.cdc \
   --gas-limit 9999 \
   -x payload \
   --save ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-unsigned.rlp
-git add ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-unsigned.rlp
-git commit -m "svb dec-10: unsigned rlp"
-git push
-```
-
-## Vishal Signs
-
-> AWS KMS signer — follow the "Day-of signing block" in the AWS KMS readiness guide (`signer_aws_kms_readiness.md`, shared out-of-band) to set up temp credentials, then run:
-
-```sh
-# Signer 1 — vishal (AWS KMS, service idx 20)
-git pull
 flow transactions sign ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-unsigned.rlp \
   --signer vishal \
   --filter payload \
   --save ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-1.rlp
-git add ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-1.rlp
-git commit -m "svb dec-10: vishal sign"
+git add ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-unsigned.rlp \
+       ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-1.rlp
+git commit -m "svb dec-10: unsigned rlp + vishal sign"
 git push
 ```
 
@@ -66,8 +56,6 @@ git push
 
 ## Kan Signs
 
-> AWS KMS signer — follow the "Day-of signing block" in the AWS KMS readiness guide (`signer_aws_kms_readiness.md`, shared out-of-band) to set up temp credentials, then run:
-
 ```sh
 # Signer 3 — kan (AWS KMS, service idx 22)
 git pull
@@ -81,8 +69,6 @@ git push
 ```
 
 ## Jordan Signs
-
-> AWS KMS signer — follow the "Day-of signing block" in the AWS KMS readiness guide (`signer_aws_kms_readiness.md`, shared out-of-band) to set up temp credentials, then run:
 
 ```sh
 # Signer 4 — jordan (AWS KMS, service idx 21; closes the envelope)
