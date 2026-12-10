@@ -68,31 +68,17 @@ git commit -m "svb dec-10: vishal sign"
 git push
 ```
 
-## Layne Signs
+## Find Signs
 
 ```sh
-# Signer 2 — layne (GCP KMS, service idx 19)
+# Signer 2 — find (GCP KMS, service idx 16)
 git pull
 flow transactions sign ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-1.rlp \
-  --signer layne \
+  --signer find \
   --filter payload \
   --save ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-2.rlp
 git add ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-2.rlp
-git commit -m "svb dec-10: layne sign"
-git push
-```
-
-## Bluesign Signs
-
-```sh
-# Signer 3 — bluesign (GCP KMS, service idx 18)
-git pull
-flow transactions sign ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-2.rlp \
-  --signer bluesign \
-  --filter payload \
-  --save ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-3.rlp
-git add ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-3.rlp
-git commit -m "svb dec-10: bluesign sign"
+git commit -m "svb dec-10: find sign"
 git push
 ```
 
@@ -101,14 +87,30 @@ git push
 > AWS KMS signer — follow the "Day-of signing block" in the AWS KMS readiness guide (`signer_aws_kms_readiness.md`, shared out-of-band) to set up temp credentials, then run:
 
 ```sh
-# Signer 4 — kan (AWS KMS, service idx 22; closes the envelope)
+# Signer 3 — kan (AWS KMS, service idx 22)
+git pull
+flow transactions sign ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-2.rlp \
+  --signer kan \
+  --filter payload \
+  --save ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-3.rlp
+git add ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-3.rlp
+git commit -m "svb dec-10: kan sign"
+git push
+```
+
+## Jordan Signs
+
+> AWS KMS signer — follow the "Day-of signing block" in the AWS KMS readiness guide (`signer_aws_kms_readiness.md`, shared out-of-band) to set up temp credentials, then run:
+
+```sh
+# Signer 4 — jordan (AWS KMS, service idx 21; closes the envelope)
 git pull
 flow transactions sign ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-3.rlp \
-  --signer kan \
+  --signer jordan \
   --filter payload \
   --save ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-complete.rlp
 git add ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-complete.rlp
-git commit -m "svb dec-10: kan sign"
+git commit -m "svb dec-10: jordan sign"
 git push
 ```
 
