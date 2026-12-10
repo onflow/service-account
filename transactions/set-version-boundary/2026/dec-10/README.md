@@ -39,30 +39,16 @@ git commit -m "svb dec-10: unsigned rlp + vishal sign"
 git push
 ```
 
-## Layne Signs
-
-```sh
-# Signer 2 — layne (GCP KMS, service idx 19)
-git pull
-flow transactions sign ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-1.rlp \
-  --signer layne \
-  --filter payload \
-  --save ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-2.rlp
-git add ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-2.rlp
-git commit -m "svb dec-10: layne sign"
-git push
-```
-
 ## Find Signs
 
 ```sh
-# Signer 3 — find (GCP KMS, service idx 16)
+# Signer 2 — find (GCP KMS, service idx 16)
 git pull
-flow transactions sign ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-2.rlp \
+flow transactions sign ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-1.rlp \
   --signer find \
   --filter payload \
-  --save ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-3.rlp
-git add ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-3.rlp
+  --save ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-2.rlp
+git add ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-2.rlp
 git commit -m "svb dec-10: find sign"
 git push
 ```
@@ -70,13 +56,13 @@ git push
 ## Kan Signs
 
 ```sh
-# Signer 4 — kan (AWS KMS, service idx 22)
+# Signer 3 — kan (AWS KMS, service idx 22)
 git pull
-flow transactions sign ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-3.rlp \
+flow transactions sign ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-2.rlp \
   --signer kan \
   --filter payload \
-  --save ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-4.rlp
-git add ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-4.rlp
+  --save ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-3.rlp
+git add ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-3.rlp
 git commit -m "svb dec-10: kan sign"
 git push
 ```
@@ -84,9 +70,9 @@ git push
 ## Jordan Signs
 
 ```sh
-# Signer 5 — jordan (AWS KMS, service idx 21; closes the envelope)
+# Signer 4 — jordan (AWS KMS, service idx 21; closes the envelope)
 git pull
-flow transactions sign ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-4.rlp \
+flow transactions sign ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-3.rlp \
   --signer jordan \
   --filter payload \
   --save ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-complete.rlp
