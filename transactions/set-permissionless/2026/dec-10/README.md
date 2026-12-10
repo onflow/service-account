@@ -121,4 +121,4 @@ flow transactions send-signed --network mainnet ./transactions/set-permissionles
 
 ## Results
 
-_Pending — fill in sealed tx hash and flowscan link once submitted._
+Sealed on Mainnet: [`10f9a4f203db58b5f2973a941b57410e1d8cd8e053b95b39886e89d5f95040de`](https://www.flowscan.io/tx/10f9a4f203db58b5f2973a941b57410e1d8cd8e053b95b39886e89d5f95040de)
