@@ -4,7 +4,7 @@
 
 ## Context
 
-Sets the block height at which Flow nodes stop and restart on a new version. For the December 10th HCU, the target version is `v0.52.0-rc.1` (Cadence security fix + flow-go bump).
+Sets the block height at which Flow nodes stop and restart on a new version. For the December 10th HCU, the target version is `v0.52.0-rc.1`.
 
 The stop height is `current finalized height + 2000` and must be filled into [`arguments.json`](./arguments.json) immediately before the build step. The buffer (~33 min at 1s block time) covers multi-sign co-ordination.
 
