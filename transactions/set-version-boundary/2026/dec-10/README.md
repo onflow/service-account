@@ -34,8 +34,7 @@ flow transactions sign ./transactions/set-version-boundary/2026/dec-10/svb-dec-1
   --signer vishal \
   --filter payload \
   --save ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-1.rlp
-git add ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-unsigned.rlp \
-       ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-1.rlp
+git add ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-unsigned.rlp ./transactions/set-version-boundary/2026/dec-10/svb-dec-10-sig-1.rlp
 git commit -m "svb dec-10: unsigned rlp + vishal sign"
 git push
 ```
