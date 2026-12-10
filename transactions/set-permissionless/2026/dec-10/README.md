@@ -68,32 +68,47 @@ git commit -m "reenable: layne sign"
 git push
 ```
 
-## Bluesign Signs
+## Find Signs
 
 ```sh
-# Signer 3 — bluesign (GCP KMS, service idx 18)
+# Signer 3 — find (GCP KMS, service idx 16)
 git pull
 flow transactions sign ./transactions/set-permissionless/2026/dec-10/reenable-dec-10-sig-2.rlp \
-  --signer bluesign \
+  --signer find \
   --filter payload \
   --save ./transactions/set-permissionless/2026/dec-10/reenable-dec-10-sig-3.rlp
 git add ./transactions/set-permissionless/2026/dec-10/reenable-dec-10-sig-3.rlp
-git commit -m "reenable: bluesign sign"
+git commit -m "reenable: find sign"
 git push
 ```
 
 ## Kan Signs
 
 ```sh
-# Signer 4 — kan (AWS KMS, service idx 22; closes the envelope)
+# Signer 4 — kan (AWS KMS, service idx 22)
 git pull
 export AWS_PROFILE=signer-3
 flow transactions sign ./transactions/set-permissionless/2026/dec-10/reenable-dec-10-sig-3.rlp \
   --signer kan \
   --filter payload \
+  --save ./transactions/set-permissionless/2026/dec-10/reenable-dec-10-sig-4.rlp
+git add ./transactions/set-permissionless/2026/dec-10/reenable-dec-10-sig-4.rlp
+git commit -m "reenable: kan sign"
+git push
+```
+
+## Jordan Signs
+
+```sh
+# Signer 5 — jordan (AWS KMS, service idx 21; closes the envelope)
+git pull
+export AWS_PROFILE=signer-2
+flow transactions sign ./transactions/set-permissionless/2026/dec-10/reenable-dec-10-sig-4.rlp \
+  --signer jordan \
+  --filter payload \
   --save ./transactions/set-permissionless/2026/dec-10/reenable-dec-10-sig-complete.rlp
 git add ./transactions/set-permissionless/2026/dec-10/reenable-dec-10-sig-complete.rlp
-git commit -m "reenable: kan sign"
+git commit -m "reenable: jordan sign"
 git push
 ```
 
