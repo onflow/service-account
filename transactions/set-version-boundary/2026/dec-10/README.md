@@ -13,25 +13,7 @@ The stop height is `current finalized height + 2000` and must be filled into [`a
 - Script: [`../../../../templates/set_version_boundary.cdc`](../../../../templates/set_version_boundary.cdc)
 - Arguments: `major=0, minor=52, patch=0, preRelease="rc.1", blockHeight=<stop_height>` ([`arguments.json`](./arguments.json))
 
-## Why Flow CLI (not the multisig web tool)
-
-Some signing keys for the service account are now held in AWS KMS. The `flow-multisig.vercel.app` tool does not support AWS KMS, so this round uses the Flow CLI build-sign-send flow with RLPs passed between signers via git on branch `vishal/set_version_boundary_dec_10`.
-
 > **Signer workflow note**: every code block below is a complete copy-paste for one signer. The `git pull` at the top syncs the previous signer's RLP into your clone; the `git add` / `git commit` / `git push` at the bottom publishes your signed RLP for the next signer.
-
-## Prerequisite — fill in stop height (Vishal, just before build)
-
-Fetch the current finalized height and write `current + 2000` into `arguments.json`:
-
-```sh
-current=$(curl -s https://rest-mainnet.onflow.org/v1/blocks?height=final | jq -r '.[0].header.height')
-stop=$((current + 2000))
-echo "current=$current stop=$stop"
-sed -i '' "s/999999999/$stop/" ./transactions/set-version-boundary/2026/dec-10/arguments.json
-git add ./transactions/set-version-boundary/2026/dec-10/arguments.json
-git commit -m "svb dec-10: set stop height $stop"
-git push
-```
 
 ## Vishal Builds
 
